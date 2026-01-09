@@ -1,0 +1,137 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Ixospace. This page lists recent changes, new features, and bug fixes to keep you informed.
+---
+
+## Recent Updates
+
+Stay current with Ixospace releases. You receive automatic notifications in your dashboard when new versions deploy. Review changes below to understand impacts on your projects.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time collaboration for shared documentation spaces, enabling multiple users to edit simultaneously.
+- Introduced AI-powered search with semantic understanding for faster topic discovery.
+- New version history slider lets you compare document changes visually.
+
+## Improvements
+
+- Enhanced performance of documentation rendering by `>30%` for large projects.
+- Improved mobile responsiveness with touch-optimized navigation.
+
+## Bug Fixes
+
+- Fixed intermittent sync issues during offline editing.
+- Resolved export failures for documents exceeding 10MB.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Custom branding support: Upload your logo and set primary colors like `#3B82F6`.
+- Integrated webhook notifications for document updates to your external services.
+- Embeddable widgets for sharing specific doc sections on external sites.
+
+## Improvements
+
+- Streamlined onboarding with interactive project templates.
+- Better keyboard shortcuts, including `<kbd>Ctrl</kbd>+<kbd>K</kbd>` for quick search.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core documentation workspace with unlimited pages and nested folders.
+- Full-text search across all projects.
+- Role-based access control (RBAC) for teams.
+
+## Breaking Changes
+
+- Updated API endpoints from `/v0/` to `/v1/` prefix. Update your integrations.
+
+</Update>
+
+## Upcoming Roadmap
+
+Discover what's next for Ixospace. These features prioritize user feedback from your spaces.
+
+<Columns cols={3}>
+  <Card title="Version Control" icon="git-branch" href="/docs/version-control">
+    Native Git integration for advanced workflows.
+  </Card>
+  <Card title="AI Assistant" icon="zap" href="/docs/ai-assistant">
+    Automated content generation and summaries.
+  </Card>
+  <Card title="Enterprise SSO" icon="shield" href="/docs/sso">
+    SAML and OIDC support for secure logins.
+  </Card>
+</Columns>
+
+## Upgrade Instructions
+
+Upgrading Ixospace happens automatically for cloud users. Self-hosted users follow these steps.
+
+<Steps>
+  <Step title="Backup Your Data" icon="database">
+
+    Export your projects to avoid data loss.
+
+    ```bash
+    ixospace export --project=all --output=backup.zip
+    ```
+
+  </Step>
+  <Step title="Update CLI" icon="download">
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm install @ixospace/cli@latest
+    ````
+
+    ````bash
+    yarn global add @ixospace/cli@latest
+    ````
+    </CodeGroup>
+
+  </Step>
+  <Step title="Deploy Update" icon="rocket">
+
+    Run the upgrade command.
+
+    ```bash
+    ixospace upgrade --version=1.2.0
+    ```
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Subscribe to the changelog RSS feed at `/rss/changelog.xml` or join the Discord community for beta access and early previews.
+
+</Callout>
+
+<ExpandableGroup>
+  <Expandable title="Migration Guide for v1.0 to v1.2" default-open="true">
+
+    If you encounter API issues post-upgrade:
+
+    | Old Endpoint          | New Endpoint             |
+    |-----------------------|--------------------------|
+    | `/v0/docs/search`     | `/v1/docs/search`        |
+    | `/v0/spaces/{id}`     | `/v1/spaces/{spaceId}`   |
+
+    Update your scripts to use the new `{spaceId}` parameter.
+
+  </Expandable>
+  <Expandable title="Contribute to Ixospace">
+
+    Fork the repo on GitHub and submit pull requests. Focus on high-impact areas like performance.
+
+  </Expandable>
+</ExpandableGroup>

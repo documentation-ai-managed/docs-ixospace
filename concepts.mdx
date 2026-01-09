@@ -1,0 +1,118 @@
+---
+title: Core Concepts in Ixospace
+description: Understand the foundational elements of Ixospace, including spaces, pages, and organization structures. This guide explains the architecture behind effective documentation management.
+---
+
+## Overview
+
+Ixospace organizes your project documentation into flexible, hierarchical structures called spaces. You create spaces to group related docs, build pages within them, and manage versions collaboratively. This foundation enables efficient search, indexing, and team workflows. Master these concepts to structure your documentation effectively.
+
+## Key Concepts
+
+Use these core elements to build your documentation architecture.
+
+<Columns cols={2}>
+  <Card title="Spaces" icon="database">
+    Top-level containers for your projects. Each space holds pages, supports permissions, and enables custom branding.
+  </Card>
+  <Card title="Pages" icon="file-text">
+    Individual documents within spaces. Support rich content, embeds, and versioning.
+  </Card>
+  <Card title="Hierarchies" icon="layers">
+    Nested organization via folders and subpages for intuitive navigation.
+  </Card>
+  <Card title="Collaboration" icon="users">
+    Real-time editing, comments, and role-based access for teams.
+  </Card>
+</Columns>
+
+## Documentation Spaces and Hierarchies
+
+Spaces act as your documentation hubs. Create a space for each project, like "API Docs" or "User Guides". Within spaces, build hierarchies using folders and subpages.
+
+```mermaid
+graph TD
+    A[Workspace] --> B[Space: API Docs]
+    B --> C[Folder: Endpoints]
+    C --> D[Page: Users]
+    C --> E[Page: Auth]
+    B --> F[Folder: Guides]
+    F --> G[Page: Quickstart]
+```
+
+This structure keeps content organized. You nest pages up to five levels deep for complex projects.
+
+<Callout kind="tip">
+  Start with broad spaces and refine hierarchies as your docs grow.
+</Callout>
+
+## Page Types and Versioning
+
+Ixospace offers versatile page types tailored to your needs.
+
+<Tabs>
+  <Tab title="Markdown Pages" icon="file">
+    Standard pages for rich text, code blocks, and embeds. Ideal for guides.
+
+    ```markdown
+    ## Welcome
+    This is your first page.
+    
+    ```javascript
+    console.log("Hello, Ixospace!");
+    ```
+    ```
+  </Tab>
+  <Tab title="API Pages" icon="code">
+    Specialized for endpoints with request/response examples.
+
+    Use components like `<Request>` and `<Response>` for interactive docs.
+  </Tab>
+  <Tab title="Changelog Pages" icon="git-branch">
+    Track versions with `<Update>` components.
+
+    ```jsx
+    <Update label="2024-10-01" description="v2.0.0" tags={["feature"]}>
+      New hierarchy support.
+    </Update>
+    ```
+  </Tab>
+</Tabs>
+
+Versioning locks published pages while you edit drafts. Publish changes to create immutable versions with rollback.
+
+## Collaboration Workflows
+
+Teams collaborate seamlessly in Ixospace.
+
+<Steps>
+  <Step title="Invite Collaborators" icon="user-plus">
+    Add users via email or SSO. Assign roles: Admin, Editor, Viewer.
+  </Step>
+  <Step title="Real-Time Editing" icon="edit-3">
+    Edit pages together with live cursors and conflict resolution.
+  </Step>
+  <Step title="Review and Merge" icon="git-pull-request">
+    Use comments and approvals before publishing.
+  </Step>
+  <Step title="Notifications" icon="bell">
+    Get alerts on mentions, changes, or approvals.
+  </Step>
+</Steps>
+
+## Search and Indexing Features
+
+Ixospace indexes all content for fast, accurate search. Features include:
+
+| Feature | Description |
+|---------|-------------|
+| Full-Text Search | Query across spaces, pages, and versions. |
+| Filters | By space, tag, or date. Supports exact phrases. |
+| Instant Indexing | Changes appear in search within seconds. |
+| Advanced Operators | Use `AND`, `OR`, `"exact match"`. |
+
+<Expandable title="Advanced Search Tips" default-open="false">
+  Combine operators: `auth AND (api OR sdk)`. Pin frequent searches to your dashboard for quick access.
+</Expandable>
+
+These concepts form the backbone of Ixospace. Apply them to create scalable, searchable documentation. Next, explore [quickstart](/quickstart) for hands-on setup.

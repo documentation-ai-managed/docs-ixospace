@@ -1,0 +1,130 @@
+---
+title: Key Features of Ixospace
+description: Explore the main capabilities of Ixospace for enhancing your documentation projects. Learn how to leverage tools for editing, sharing, and maintaining high-quality docs.
+---
+
+## Overview
+
+Ixospace empowers you to create professional documentation with intuitive tools. You streamline workflows for editing, tracking changes, exporting content, and customizing appearances. These features ensure your docs stay organized, accessible, and up-to-date.
+
+<Columns cols={2}>
+  <Card title="Advanced Editing" icon="edit-3" href="#advanced-editing">
+    Rich text editor with MDX support and real-time previews.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes with full history and rollback capabilities.
+  </Card>
+  <Card title="Export Options" icon="download" href="#export-options">
+    Publish to multiple formats like PDF, HTML, and Markdown.
+  </Card>
+  <Card title="Theme Customization" icon="palette" href="#customization">
+    Tailor layouts and styles to match your brand.
+  </Card>
+</Columns>
+
+## Advanced Editing and Formatting Tools
+
+You access a powerful WYSIWYG editor that supports MDX, allowing seamless integration of JSX components like `<Callout>` and `<Tabs>`. Real-time previews help you format content instantly without leaving the editor.
+
+<Tabs>
+  <Tab title="Markdown" icon="code">
+    Write standard Markdown with live rendering.
+
+    ````markdown
+    # Heading
+
+    - List item
+    - Another item
+
+    `Inline code` for variables.
+    ````
+
+  </Tab>
+  <Tab title="MDX Components" icon="components">
+    Embed interactive elements directly.
+
+    ````jsx
+    <Callout kind="info">
+      This is an embedded callout.
+    </Callout>
+
+    <Steps>
+      <Step title="Step 1">First action.</Step>
+    </Steps>
+    ````
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Use the preview pane to test components before publishing. Toggle between source and rendered views with one click.
+</Callout>
+
+## Version Control and History Tracking
+
+Ixospace provides built-in Git-like version control. You commit changes, view diffs, and revert to previous versions effortlessly. This keeps your documentation reliable across team collaborations.
+
+<Steps>
+  <Step title="View History" icon="history">
+    Navigate to any page and click the history icon to see all revisions.
+  </Step>
+  <Step title="Compare Changes" icon="git-compare">
+    Select two commits to highlight additions, deletions, and modifications.
+  </Step>
+  <Step title="Rollback" icon="refresh-cw">
+    Restore a previous version with a single confirmation.
+  </Step>
+</Steps>
+
+## Export and Publishing Options
+
+You export your docs to various formats for sharing or deployment. Options include static sites, PDFs, and API-driven publishing.
+
+<CodeGroup tabs="CLI,Config">
+  ````bash
+  # Export to static HTML site
+  ixospace export --format=html --output=docs-site
+
+  # Generate PDF
+  ixospace export --format=pdf --theme=default
+  ````
+
+  ````json
+  {
+    "export": {
+      "formats": ["html", "pdf", "md"],
+      "baseUrl": "https://docs.ixospace.com"
+    }
+  }
+  ````
+</CodeGroup>
+
+## Customization of Themes and Layouts
+
+Tailor Ixospace to your brand with custom themes. You define colors, fonts, and layouts via a simple configuration file.
+
+<Expandable title="Advanced Theme Config" default-open="false">
+  Customize beyond basics with CSS variables and component overrides.
+
+  ````css
+  :root {
+    --primary-color: #3B82F6;
+    --font-family: 'Inter', sans-serif;
+  }
+
+  .docs-header {
+    background: var(--primary-color);
+  }
+  ````
+</Expandable>
+
+```mermaid
+graph LR
+    A[Edit Docs] --> B[Commit Changes]
+    B --> C[Preview Theme]
+    C --> D[Export & Publish]
+    D --> E[Live Site]
+```
+
+<Callout kind="success">
+  Start customizing by navigating to Settings > Themes. Test changes in a sandbox before applying site-wide.
+</Callout>

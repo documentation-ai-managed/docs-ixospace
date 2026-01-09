@@ -1,0 +1,123 @@
+---
+title: Welcome to Ixospace
+description: Discover Ixospace, a powerful platform for organizing and managing your project documentation with ease. This introduction covers the essentials to get you started on building structured docs.
+---
+
+## Overview
+
+Ixospace empowers you to create, organize, and manage comprehensive documentation for your projects. You get a centralized space to build structured docs using MDX, complete with powerful components for interactive guides, API references, and changelogs. Whether you document software, APIs, or internal wikis, Ixospace handles versioning, search, and collaboration seamlessly.
+
+Start by signing up at [https://app.ixospace.com](https://app.ixospace.com), create your first documentation space, and begin authoring pages with our intuitive editor.
+
+<Callout kind="info">
+  Ixospace supports unlimited spaces and pages in the free tier, with premium features for teams.
+</Callout>
+
+## Key Benefits
+
+Ixospace streamlines your documentation workflow with these core advantages:
+
+<Columns cols={3}>
+  <Card title="Structured Organization" icon="folder-tree">
+    Nest pages hierarchically and use frontmatter for metadata, keeping your docs navigable.
+  </Card>
+  <Card title="Interactive Components" icon="components">
+    Embed `<Steps>`, `<Tabs>`, and `<Cards>` directly in MDX for engaging tutorials.
+  </Card>
+  <Card title="Version Control" icon="git-branch">
+    Track changes with built-in Git integration and changelog components.
+  </Card>
+</Columns>
+
+These features reduce maintenance overhead and improve user experience for your readers.
+
+## Quick Start
+
+Get up and running in minutes:
+
+<Steps>
+  <Step title="Create Account" icon="user-plus">
+    Visit [https://app.ixospace.com/signup](https://app.ixospace.com/signup) and register with your email.
+  </Step>
+  <Step title="New Space" icon="plus">
+    Click "New Space" and name it for your project, like `my-app-docs`.
+  </Step>
+  <Step title="Add Page" icon="file-plus">
+    Create your first page using the MDX editor. Add frontmatter and content.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Preview and publish. Share the live URL instantly.
+  </Step>
+</Steps>
+
+## Quick Navigation
+
+Jump to essential sections:
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Install and configure in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="key" href="/authentication">
+    Secure your docs with API keys.
+  </Card>
+  <Card title="Customization" icon="settings" href="/configuration">
+    Tailor themes and components.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Track updates and releases.
+  </Card>
+</Columns>
+
+## Brand Guidelines
+
+Follow these to maintain consistency across your docs:
+
+<Expandable title="Color Palette" default-open="true">
+  Primary brand color: `<span style="color: #3B82F6;">#3B82F6</span>` (Blue).
+  
+  Use it for headings, links, and accents:
+  
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+    --brand-secondary: #1E40AF;
+  }
+  ```
+</Expandable>
+
+<Expandable title="Typography">
+  Headings: Bold, 1.5x line height.
+  
+  Body: 16px base, sans-serif font stack.
+</Expandable>
+
+<Callout kind="tip">
+  Customize your space theme at [https://app.ixospace.com/settings/theme](https://app.ixospace.com/settings/theme) to match your brand.
+</Callout>
+
+<Tabs>
+  <Tab title="Solo Developer" icon="user">
+    Focus on rapid publishing without team overhead.
+  </Tab>
+  <Tab title="Teams" icon="users">
+    Enable collaboration with real-time editing and permissions.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Embed Ixospace docs in your app
+  import { Embed } from '@ixospace/embed';
+  
+  <Embed spaceId="your-space-id" height={600} />
+  ```
+  ```python
+  # Python snippet for API access
+  import requests
+  
+  response = requests.get('https://api.ixospace.com/spaces/your-space-id',
+                         headers={'Authorization': 'Bearer YOUR_TOKEN'})
+  print(response.json())
+  ```
+</CodeGroup>
